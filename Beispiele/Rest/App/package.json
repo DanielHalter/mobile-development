@@ -12,6 +12,7 @@
     "react-dom": "19.3.0",
     "react-native": "0.88.0",
     "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.10.1",
     "react-native-screens": "~4.30.0",
     "react-native-web": "^0.21.4",
@@ -22,7 +23,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "node ../../../scripts/start-expo.js",
+    "start": "node scripts/ensure-deps.js expo && node ../../../scripts/start-expo.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web"

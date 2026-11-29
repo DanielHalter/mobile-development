@@ -2,7 +2,7 @@
   "name": "rest-server",
   "private": true,
   "scripts": {
-    "start": "node restServer.js"
+    "start": "node scripts/ensure-deps.js express && node restServer.js"
   },
   "dependencies": {
     "body-parser": "^1.20.3",
