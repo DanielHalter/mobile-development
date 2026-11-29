@@ -1,6 +1,5 @@
 const express = require('express');
 const cors = require('cors');
-const { execFileSync } = require('child_process');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
 
@@ -469,39 +468,12 @@ app.use((req, res) => {
     });
 });
 
-function publishPort(port) {
-    if (!process.env.CODESPACE_NAME) {
-        return;
-    }
-    try {
-        execFileSync(
-            'gh',
-            ['codespace', 'ports', 'visibility', `${port}:public`, '-c', process.env.CODESPACE_NAME],
-            { stdio: 'inherit' }
-        );
-        console.log(`Port ${port} ist Public.`);
-    } catch {
-        console.log(`Port ${port} im Panel Ports auf Public stellen.`);
-        console.log('Sonst liefert die Adresse eine Webseite, und die App meldet einen JSON-Fehler.');
-    }
-}
-
 // Server starten
 const PORT = process.env.PORT || 3000;
-publishPort(PORT);
 app.listen(PORT, () => {
-    const domain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;
-    const codespace = process.env.CODESPACE_NAME;
-    const appUrl = codespace && domain
-        ? `https://${codespace}-${PORT}.${domain}/api/v1/contacts`
-        : `http://localhost:${PORT}/api/v1/contacts`;
-
     console.log(`REST-API läuft auf http://localhost:${PORT}`);
-    console.log(`API-Dokumentation: http://localhost:${PORT}/api-docs`);
-    console.log('');
-    console.log('Diese Zeile in Beispiele/Rest/App/src/app/index.tsx bei API einfügen.');
-    console.log('Danach die App starten. Port 3000 muss Public sein.');
-    console.log(appUrl);
+    console.log('Die App liest die Kontakte über die Expo-Verbindung.');
+    console.log('Danach im Ordner Beispiele/Rest/App: npm start');
     console.log('');
     console.log('Verfügbare Endpunkte:');
     console.log('GET     /api/v1/contacts');

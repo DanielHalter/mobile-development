@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -9,8 +10,14 @@ import {
   View,
 } from 'react-native';
 
-// Server zuerst starten. Die ausgegebene Zeile hier einfügen, danach die App starten.
-const API = 'https://CODESPACE-3000.app.github.dev/api/v1/contacts';
+function contactsUrl() {
+  const host = Constants.expoConfig?.hostUri ?? Constants.expoGoConfig?.debuggerHost;
+  if (!host) {
+    return 'http://127.0.0.1:3000/api/v1/contacts';
+  }
+  const secure = host.includes('exp.direct');
+  return `${secure ? 'https' : 'http'}://${host}/api/v1/contacts`;
+}
 
 type Contact = {
   id: number;
@@ -23,32 +30,27 @@ type ContactsResponse = {
   data: Contact[];
 };
 
-function needsAddress(url: string) {
-  return url.includes('CODESPACE');
-}
-
 export default function ContactsScreen() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
-    if (needsAddress(API)) {
-      setContacts([]);
-      setError('');
-      return;
-    }
-
+    const api = contactsUrl();
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(API);
+      const response = await fetch(api);
       const text = await response.text();
       if (!response.ok) {
-        throw new Error(`Der Server antwortet mit Status ${response.status}.`);
+        throw new Error(
+          response.status === 502
+            ? 'Der REST-Server läuft nicht. Zuerst im Ordner Beispiele/Rest npm start.'
+            : `Der Server antwortet mit Status ${response.status}.`,
+        );
       }
       if (text.trimStart().startsWith('<')) {
-        throw new Error('Die Adresse liefert eine Webseite statt JSON. Port 3000 muss Public sein.');
+        throw new Error('Die Antwort ist eine Webseite, kein JSON. REST-Server neu starten, danach die App.');
       }
       let json: ContactsResponse;
       try {
@@ -69,17 +71,6 @@ export default function ContactsScreen() {
     void load();
   }, [load]);
 
-  if (needsAddress(API)) {
-    return (
-      <View style={styles.center}>
-        <Text selectable style={styles.message}>
-          Die Adresse fehlt noch in der Datei. Server starten, die ausgegebene Zeile bei API
-          einfügen und die App danach neu starten.
-        </Text>
-      </View>
-    );
-  }
-
   if (loading && contacts.length === 0 && !error) {
     return (
       <View style={styles.center}>
@@ -98,7 +89,7 @@ export default function ContactsScreen() {
           {error}
         </Text>
         <Text selectable style={styles.hint}>
-          {API}
+          {contactsUrl()}
         </Text>
         <Pressable onPress={() => void load()} style={styles.button}>
           <Text style={styles.buttonText}>Erneut laden</Text>
