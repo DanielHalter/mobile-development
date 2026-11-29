@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const { execFileSync } = require('child_process');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
 
@@ -468,8 +469,26 @@ app.use((req, res) => {
     });
 });
 
+function publishPort(port) {
+    if (!process.env.CODESPACE_NAME) {
+        return;
+    }
+    try {
+        execFileSync(
+            'gh',
+            ['codespace', 'ports', 'visibility', `${port}:public`, '-c', process.env.CODESPACE_NAME],
+            { stdio: 'inherit' }
+        );
+        console.log(`Port ${port} ist Public.`);
+    } catch {
+        console.log(`Port ${port} im Panel Ports auf Public stellen.`);
+        console.log('Sonst liefert die Adresse eine Webseite, und die App meldet einen JSON-Fehler.');
+    }
+}
+
 // Server starten
 const PORT = process.env.PORT || 3000;
+publishPort(PORT);
 app.listen(PORT, () => {
     const domain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;
     const codespace = process.env.CODESPACE_NAME;

@@ -43,10 +43,19 @@ export default function ContactsScreen() {
     setError('');
     try {
       const response = await fetch(API);
+      const text = await response.text();
       if (!response.ok) {
         throw new Error(`Der Server antwortet mit Status ${response.status}.`);
       }
-      const json = (await response.json()) as ContactsResponse;
+      if (text.trimStart().startsWith('<')) {
+        throw new Error('Die Adresse liefert eine Webseite statt JSON. Port 3000 muss Public sein.');
+      }
+      let json: ContactsResponse;
+      try {
+        json = JSON.parse(text) as ContactsResponse;
+      } catch {
+        throw new Error('Die Antwort ist kein JSON.');
+      }
       setContacts(Array.isArray(json.data) ? json.data : []);
     } catch (cause) {
       setContacts([]);
