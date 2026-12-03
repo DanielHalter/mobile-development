@@ -18,7 +18,7 @@ export default function App() {
         <NavigationContainer>
           <StatusBar style="auto" />
           <Tab.Navigator
-            initialRouteName="MyJournal"
+            initialRouteName="Journal"
             screenOptions={{
               tabBarActiveTintColor: '#1D4ED8',
               tabBarInactiveTintColor: '#475569',
