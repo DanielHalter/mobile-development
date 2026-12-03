@@ -1,9 +1,11 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { useJournal } from '@/state/journal-context';
 
 export function PhotosScreen() {
   const { ready, entries } = useJournal();
+  // Galerie über die ganze App-Breite: eine Seite = eine Bildschirmbreite
+  const { width } = useWindowDimensions();
   const photos = entries.flatMap((entry) =>
     entry.photo ? [{ id: entry.date, uri: entry.photo }] : [],
   );
@@ -25,14 +27,18 @@ export function PhotosScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.gallery}>
+    <ScrollView
+      horizontal // Scrollrichtung: horizontal statt vertikal
+      pagingEnabled // nach dem Wischen an Seitengrenzen einrasten
+      showsHorizontalScrollIndicator={false}>
       {photos.map((photo) => (
-        <Image
-          key={photo.id}
-          source={{ uri: photo.uri }}
-          style={styles.photo}
-          resizeMode="cover"
-        />
+        <View key={photo.id} style={[styles.page, { width }]}>
+          <Image
+            source={{ uri: photo.uri }}
+            style={{ width, height: width }}
+            resizeMode="cover"
+          />
+        </View>
       ))}
     </ScrollView>
   );
@@ -51,11 +57,7 @@ const styles = StyleSheet.create({
     fontWeight: '300',
     textAlign: 'center',
   },
-  gallery: {
-    gap: 2,
-  },
-  photo: {
-    width: '100%',
-    aspectRatio: 1,
+  page: {
+    justifyContent: 'center',
   },
 });
