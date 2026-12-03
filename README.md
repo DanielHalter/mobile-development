@@ -50,6 +50,11 @@ Beispiele/
     MyJournal/                 Styling-Lösung plus Foto und Kamera aus Kapitel 6
   Persistenz/
     MyJournal/                 Foto-Lösung plus Speichern, Löschen und Wetter aus Kapitel 7
+  Navigation/
+    MyJournal/                 zwei Tabs, Tagebuch und Fotos, gemeinsamer State
+    Stack/                     dieselben Screens als Stack, Galerie über Zurück
+  Backend/                     MyJournal-API, Einträge in MongoDB Atlas
+  firebase/                    dieselbe API mit Firebase und Firestore
   Gerät/                       ein Screen zu Gerät, Fenster, Sprache, Netz, Akku, Ort und Sensor
   Karte/                       Karte, eigene Position und aufgezeichnete Route
 Lösungen/
@@ -58,6 +63,7 @@ Lösungen/
   Styling/                     dasselbe Tagebuch mit klarerer Gestaltung
   Fotos/                       Foto-App, Entwurf wird beim Tippen daneben geleert
   Persistenz/                  MyJournal plus Name unter settings.displayName
+  Navigation/                  horizontale Galerie, ein Foto pro Seite
 Javascript/
   Beispiele/                   dieselben Themen im Browser
   Lösungen/                    Web-Lösungen zu den Übungen
@@ -72,6 +78,20 @@ sie um die Beispiele aus Kapitel 6: Uhrzeit, mehrzeiliger Text und Foto per Kame
 `Persistenz/MyJournal` nimmt `Lösungen/Fotos` als Vorlage und ergänzt sie
 um Kapitel 7: Die Einträge bleiben gespeichert, lassen sich komplett löschen
 und erhalten beim Anlegen Standort und Wetter.
+`Navigation/MyJournal` nimmt `Persistenz/MyJournal` als Vorlage und teilt sie
+in zwei Tabs: Tagebuch und Fotos. Der Navigator liegt in `App.tsx`, ohne Expo
+Router. Beide Tabs lesen dieselben Einträge. Die Galerie leitet die Fotos aus
+den Einträgen ab, statt eine zweite Liste zu führen.
+`Navigation/Stack` zeigt dieselben zwei Screens als Stack. «Fotos» im Kopf des
+Tagebuchs legt die Galerie auf den Stapel, Zurück nimmt sie wieder herunter.
+Der gemeinsame State bleibt über dem Navigator.
+`Backend` stellt die REST-API für MyJournal bereit. Sie speichert bestätigte
+Einträge in MongoDB Atlas, Datenbank `myjournal_demo`, Collection `entries`.
+Der Datenbankzugang liegt in `MONGODB_URI` auf dem Backend. Start,
+Atlas-Setup und das Deployment auf Render stehen in
+`Beispiele/Backend/README.md`. Das Blueprint liegt in `render.yaml`.
+`firebase` bietet dieselbe Schnittstelle mit Cloud Functions und Firestore.
+Emulator und Deployment stehen in `Beispiele/firebase/README.md`.
 `Gerät` ist ein einzelner Screen: Geräte- und App-Version, Fenstergrösse,
 Sprache, Netzwerk, Akku, Standort und Beschleunigungssensor.
 `Karte` öffnet beim Bahnhof Luzern, liest auf Tipp die eigene Position
@@ -84,6 +104,10 @@ verschwinden, wenn man neben die Eingabe tippt.
 `Lösungen/Persistenz` löst `Beispiele/Persistenz/AUFGABE.md`: dasselbe
 MyJournal, oben das Namensfeld. Der Name liegt unter `settings.displayName`,
 die Einträge unter `MYJOURNAL_ITEMS`.
+`Lösungen/Navigation` ist `Navigation/MyJournal` mit der Vertiefung der
+Galerie: sie scrollt horizontal, `pagingEnabled` lässt sie an den Seiten
+einrasten, und jede Seite ist so breit wie `useWindowDimensions().width`.
+Nach dem Wischen liegt genau ein Foto im sichtbaren Bereich.
 
 ## Erste Änderung
 
@@ -95,7 +119,8 @@ Die App aktualisiert sich automatisch auf dem Handy.
 ## App wechseln
 
 Immer nur eine Expo-App gleichzeitig. Die laufende im Terminal mit
-`Ctrl+C` beenden, danach die andere starten.
+`Ctrl+C` beenden, danach die andere starten. Backend und Firebase-Beispiel
+sind keine Expo-Apps und können gleichzeitig laufen.
 
 - `F1` → **Tasks: Run Task**, oder im Repo-Root:
 
@@ -106,6 +131,10 @@ npm run start:myjournal           # Styling/MyJournal
 npm run start:layout              # Styling/Layout, Beispiele 5-1 bis 5-5
 npm run start:fotos               # Fotos/MyJournal, Kapitel 6
 npm run start:persistenz          # Persistenz/MyJournal, Kapitel 7
+npm run start:navigation          # Navigation/MyJournal, Tagebuch und Fotos
+npm run start:navigation-stack    # Navigation/Stack, Tagebuch schiebt Fotos auf den Stapel
+npm run start:backend             # MyJournal-API, MongoDB Atlas
+npm run start:firebase            # MyJournal-API, Firebase-Emulator
 npm run start:geraet              # Gerät, ein Screen zu Gerät und Sensoren
 npm run start:karte               # Karte, Bahnhof Luzern und Route
 npm run start:javascript-loesung  # Lösungen/JavaScript
@@ -113,12 +142,13 @@ npm run start:ui-loesung          # Lösungen/UI-Komponenten
 npm run start:styling-loesung     # Lösungen/Styling
 npm run start:fotos-loesung       # Lösungen/Fotos
 npm run start:persistenz-loesung  # Lösungen/Persistenz
+npm run start:navigation-loesung  # Lösungen/Navigation, horizontale Galerie
 ```
 
 Die Tasks heissen **JavaScript starten**, **UI-Komponenten starten**,
-**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Gerät starten**, **Karte starten**,
+**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Navigation starten**, **Navigation Stack starten**, **Backend starten**, **Firebase starten**, **Gerät starten**, **Karte starten**,
 **JavaScript-Lösung starten**, **UI-Komponenten-Lösung starten**,
-**Styling-Lösung starten**, **Fotos-Lösung starten** und **Persistenz-Lösung starten**.
+**Styling-Lösung starten**, **Fotos-Lösung starten**, **Persistenz-Lösung starten** und **Navigation-Lösung starten**.
 
 Zurück zur Startup-App:
 
