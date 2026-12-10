@@ -135,6 +135,25 @@
       }
     },
     {
+      "label": "Persistenz Mongo starten",
+      "type": "shell",
+      "command": "npm start",
+      "options": {
+        "cwd": "${workspaceFolder}/Beispiele/Persistenz/MyJournal-Mongo"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
       "label": "Navigation starten",
       "type": "shell",
       "command": "npm start",
@@ -178,6 +197,25 @@
       "command": "npm start",
       "options": {
         "cwd": "${workspaceFolder}/Beispiele/Rest"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Rest-Mongo starten",
+      "type": "shell",
+      "command": "npm start",
+      "options": {
+        "cwd": "${workspaceFolder}/Beispiele/Rest-Mongo"
       },
       "isBackground": true,
       "problemMatcher": [],
@@ -273,6 +311,44 @@
       "command": "npm start",
       "options": {
         "cwd": "${workspaceFolder}/Beispiele/Karte"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Beschleunigung starten",
+      "type": "shell",
+      "command": "npm start",
+      "options": {
+        "cwd": "${workspaceFolder}/Beispiele/Beschleunigung"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Ereignis starten",
+      "type": "shell",
+      "command": "npm start",
+      "options": {
+        "cwd": "${workspaceFolder}/Beispiele/Ereignis"
       },
       "isBackground": true,
       "problemMatcher": [],
