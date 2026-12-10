@@ -60,6 +60,8 @@ Beispiele/
   firebase/                    dieselbe API mit Firebase und Firestore
   Gerät/                       ein Screen zu Gerät, Fenster, Sprache, Netz, Akku, Ort und Sensor
   Karte/                       Karte, eigene Position und aufgezeichnete Route
+  Beschleunigung/              Beschleunigungssensor, x y z, Kugel folgt der Neigung
+  Ereignis/                    MyJournal, micro:bit Taste A wird ein Zeitmarker
 Lösungen/
   JavaScript/                  Lösungen zu Javascript/Lösungen
   UI-Komponenten/              gelöste Aufgaben zum Tagebuch
@@ -109,6 +111,15 @@ Sprache, Netzwerk, Akku, Standort und Beschleunigungssensor.
 `Karte` öffnet beim Bahnhof Luzern, liest auf Tipp die eigene Position
 und zeichnet Messpunkte als Linie auf. Android nutzt Google Maps, iOS
 Apple Maps, mit demselben Code.
+`Beschleunigung` liest den Beschleunigungssensor. `Accelerometer.addListener`
+liefert x, y und z, solange der Screen offen ist. Eine Kugel folgt der Neigung.
+`remove()` stoppt die Messwerte, wenn der Screen verschwindet.
+`Ereignis` ist MyJournal mit einem micro:bit als kabellosem Ereignisknopf.
+Taste A wird «Ereignis empfangen · 14:35», «Übernehmen» schreibt den
+Zeitmarker ins Tagebuch. In Expo Go läuft dieselbe Schnittstelle als
+Simulation. Der echte Button Service braucht einen Development Build.
+Ablauf, MakeCode und das Go Kit stehen in `Beispiele/Ereignis/README.md`.
+Die Folien für die Klasse stehen in `Beispiele/Ereignis/folien.html`.
 `Lösungen/Styling` ist dieselbe App mit klarerer Hierarchie,
 gruppierter Eingabe, Abständen, lesbarem Eintragstext und umbrechenden Zeilen.
 `Lösungen/Fotos` ist die Foto-App, bei der Text und Fotovorschau
@@ -152,6 +163,8 @@ npm run start:rest-mongo          # Kontaktliste, MongoDB mobile_demo
 npm run start:firebase            # MyJournal-API, Firebase-Emulator
 npm run start:geraet              # Gerät, ein Screen zu Gerät und Sensoren
 npm run start:karte               # Karte, Bahnhof Luzern und Route
+npm run start:beschleunigung      # Beschleunigung, Kugel folgt der Neigung
+npm run start:ereignis            # Ereignis, micro:bit Taste A als Zeitmarker
 npm run start:javascript-loesung  # Lösungen/JavaScript
 npm run start:ui-loesung          # Lösungen/UI-Komponenten
 npm run start:styling-loesung     # Lösungen/Styling
@@ -161,7 +174,7 @@ npm run start:navigation-loesung  # Lösungen/Navigation, horizontale Galerie
 ```
 
 Die Tasks heissen **JavaScript starten**, **UI-Komponenten starten**,
-**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Persistenz Mongo starten**, **Navigation starten**, **Navigation Stack starten**, **Backend starten**, **Rest-Server starten**, **Rest-Mongo starten**, **Rest-App starten**, **Firebase starten**, **Gerät starten**, **Karte starten**,
+**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Persistenz Mongo starten**, **Navigation starten**, **Navigation Stack starten**, **Backend starten**, **Rest-Server starten**, **Rest-Mongo starten**, **Rest-App starten**, **Firebase starten**, **Gerät starten**, **Karte starten**, **Beschleunigung starten**, **Ereignis starten**,
 **JavaScript-Lösung starten**, **UI-Komponenten-Lösung starten**,
 **Styling-Lösung starten**, **Fotos-Lösung starten**, **Persistenz-Lösung starten** und **Navigation-Lösung starten**.
 

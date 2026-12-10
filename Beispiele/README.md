@@ -25,6 +25,8 @@ Rest-Mongo/           dieselbe Kontaktliste, MongoDB mobile_demo, Collection con
 firebase/             dieselbe API mit Firebase und Firestore
 Gerät/                ein Screen zu Gerät, Fenster, Sprache, Netz, Akku, Ort und Sensor
 Karte/                Karte, eigene Position und aufgezeichnete Route
+Beschleunigung/       Beschleunigungssensor, x y z, Kugel folgt der Neigung
+Ereignis/             MyJournal, micro:bit Taste A wird ein Zeitmarker
 ```
 
 `UI-Komponenten/MyJournal` ist der Durchgang aus Kapitel 4.
@@ -64,3 +66,12 @@ Sprache, Netzwerk, Akku, Standort und den Beschleunigungssensor.
 `Karte` öffnet beim Bahnhof Luzern, liest auf Tipp die eigene Position
 und zeichnet Messpunkte als Linie auf. Android nutzt Google Maps, iOS
 Apple Maps, mit demselben Code.
+`Beschleunigung` liest den Beschleunigungssensor. `Accelerometer.addListener`
+liefert x, y und z, solange der Screen offen ist. Eine Kugel folgt der Neigung.
+`remove()` stoppt die Messwerte, wenn der Screen verschwindet.
+`Ereignis` ist MyJournal mit einem micro:bit als kabellosem Ereignisknopf.
+Taste A wird «Ereignis empfangen · 14:35», «Übernehmen» schreibt den
+Zeitmarker ins Tagebuch. In Expo Go läuft dieselbe Schnittstelle als
+Simulation. Der echte Button Service braucht einen Development Build.
+Ablauf, MakeCode und das Go Kit stehen in `Ereignis/README.md`.
+Die Folien für die Klasse stehen in `Ereignis/folien.html`.
