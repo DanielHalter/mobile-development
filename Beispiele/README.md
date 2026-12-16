@@ -26,7 +26,8 @@ firebase/             dieselbe API mit Firebase und Firestore
 Gerät/                ein Screen zu Gerät, Fenster, Sprache, Netz, Akku, Ort und Sensor
 Karte/                Karte, eigene Position und aufgezeichnete Route
 Beschleunigung/       Beschleunigungssensor, x y z, Kugel folgt der Neigung
-Ereignis/             MyJournal, micro:bit Taste A wird ein Zeitmarker
+  Ereignis/             MyJournal, micro:bit Taste A wird ein Zeitmarker
+  TrailScout/           Prüfung, Ausgangslage
 ```
 
 `UI-Komponenten/MyJournal` ist der Durchgang aus Kapitel 4.
@@ -75,3 +76,7 @@ Zeitmarker ins Tagebuch. In Expo Go läuft dieselbe Schnittstelle als
 Simulation. Der echte Button Service braucht einen Development Build.
 Ablauf, MakeCode und das Go Kit stehen in `Ereignis/README.md`.
 Die Folien für die Klasse stehen in `Ereignis/folien.html`.
+`TrailScout` ist die Ausgangslage zur Praxisprüfung, Units 1–8.
+Die Liste zeigt Waldrunde, `saveTour` ist leer, die Touransicht schreibt
+«Wanderung». Die fertige App steht in `Lösungen/TrailScout`.
+Der Stand steht in `TrailScout/README.md`.

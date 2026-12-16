@@ -62,6 +62,7 @@ Beispiele/
   Karte/                       Karte, eigene Position und aufgezeichnete Route
   Beschleunigung/              Beschleunigungssensor, x y z, Kugel folgt der Neigung
   Ereignis/                    MyJournal, micro:bit Taste A wird ein Zeitmarker
+  TrailScout/                  Prüfung, Ausgangslage
 Lösungen/
   JavaScript/                  Lösungen zu Javascript/Lösungen
   UI-Komponenten/              gelöste Aufgaben zum Tagebuch
@@ -69,6 +70,7 @@ Lösungen/
   Fotos/                       Foto-App, Entwurf wird beim Tippen daneben geleert
   Persistenz/                  MyJournal plus Name unter settings.displayName
   Navigation/                  horizontale Galerie, ein Foto pro Seite
+  TrailScout/                  Prüfung, fertige App
 Javascript/
   Beispiele/                   dieselben Themen im Browser
   Lösungen/                    Web-Lösungen zu den Übungen
@@ -120,6 +122,11 @@ Zeitmarker ins Tagebuch. In Expo Go läuft dieselbe Schnittstelle als
 Simulation. Der echte Button Service braucht einen Development Build.
 Ablauf, MakeCode und das Go Kit stehen in `Beispiele/Ereignis/README.md`.
 Die Folien für die Klasse stehen in `Beispiele/Ereignis/folien.html`.
+`TrailScout` ist die Ausgangslage zur Praxisprüfung, Units 1–8.
+`saveTour` ist leer, die Liste nutzt die Position, die Touransicht schreibt
+«Wanderung» statt des Tourtitels, und der Server übernimmt
+`photoUri`, wie es ankommt. Die fertige App steht in `Lösungen/TrailScout`.
+Start und Stand stehen in `Beispiele/TrailScout/README.md`.
 `Lösungen/Styling` ist dieselbe App mit klarerer Hierarchie,
 gruppierter Eingabe, Abständen, lesbarem Eintragstext und umbrechenden Zeilen.
 `Lösungen/Fotos` ist die Foto-App, bei der Text und Fotovorschau
@@ -127,6 +134,10 @@ verschwinden, wenn man neben die Eingabe tippt.
 `Lösungen/Persistenz` löst `Beispiele/Persistenz/AUFGABE.md`: dasselbe
 MyJournal, oben das Namensfeld. Der Name liegt unter `settings.displayName`,
 die Einträge unter `MYJOURNAL_ITEMS`.
+`Lösungen/TrailScout` ist die fertige TrailScout-App: Titel werden
+bereinigt, die Liste öffnet `/tours/[id]`, Foto und Route fragen die
+Berechtigung beim Tippen, Touren überstehen den Neustart, und `photoUri`
+ist eine https-Adresse. `MONGODB_URI` bleibt auf dem Server.
 `Lösungen/Navigation` ist `Navigation/MyJournal` mit der Vertiefung der
 Galerie: sie scrollt horizontal, `pagingEnabled` lässt sie an den Seiten
 einrasten, und jede Seite ist so breit wie `useWindowDimensions().width`.
@@ -165,16 +176,20 @@ npm run start:geraet              # Gerät, ein Screen zu Gerät und Sensoren
 npm run start:karte               # Karte, Bahnhof Luzern und Route
 npm run start:beschleunigung      # Beschleunigung, Kugel folgt der Neigung
 npm run start:ereignis            # Ereignis, micro:bit Taste A als Zeitmarker
+npm run start:trailscout-server   # TrailScout-Ausgangslage, API auf Port 3000
+npm run start:trailscout          # TrailScout, Ausgangslage der Prüfung
 npm run start:javascript-loesung  # Lösungen/JavaScript
 npm run start:ui-loesung          # Lösungen/UI-Komponenten
 npm run start:styling-loesung     # Lösungen/Styling
 npm run start:fotos-loesung       # Lösungen/Fotos
 npm run start:persistenz-loesung  # Lösungen/Persistenz
 npm run start:navigation-loesung  # Lösungen/Navigation, horizontale Galerie
+npm run start:trailscout-loesung-server  # TrailScout-Lösung, API auf Port 3000
+npm run start:trailscout-loesung         # TrailScout, fertige App
 ```
 
 Die Tasks heissen **JavaScript starten**, **UI-Komponenten starten**,
-**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Persistenz Mongo starten**, **Navigation starten**, **Navigation Stack starten**, **Backend starten**, **Rest-Server starten**, **Rest-Mongo starten**, **Rest-App starten**, **Firebase starten**, **Gerät starten**, **Karte starten**, **Beschleunigung starten**, **Ereignis starten**,
+**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Persistenz Mongo starten**, **Navigation starten**, **Navigation Stack starten**, **Backend starten**, **Rest-Server starten**, **Rest-Mongo starten**, **Rest-App starten**, **Firebase starten**, **Gerät starten**, **Karte starten**, **Beschleunigung starten**, **Ereignis starten**, **TrailScout starten**, **TrailScout-Server starten**, **TrailScout-Lösung starten**, **TrailScout-Lösung-Server starten**,
 **JavaScript-Lösung starten**, **UI-Komponenten-Lösung starten**,
 **Styling-Lösung starten**, **Fotos-Lösung starten**, **Persistenz-Lösung starten** und **Navigation-Lösung starten**.
 
