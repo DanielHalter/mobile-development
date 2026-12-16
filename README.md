@@ -54,6 +54,8 @@ Beispiele/
   Navigation/
     MyJournal/                 zwei Tabs, Tagebuch und Fotos, gemeinsamer State
     Stack/                     dieselben Screens als Stack, Galerie über Zurück
+  Deployment/
+    MyJournal/                 dieselbe App ohne Server, EAS-Build als Android-APK
   Backend/                     MyJournal-API, Einträge in MongoDB Atlas
   Rest/                        Kontaktliste, Liste nur im Speicher des Servers
   Rest-Mongo/                  dieselbe Kontaktliste, MongoDB mobile_demo, Collection contacts
@@ -96,6 +98,11 @@ den Einträgen ab, statt eine zweite Liste zu führen.
 `Navigation/Stack` zeigt dieselben zwei Screens als Stack. «Fotos» im Kopf des
 Tagebuchs legt die Galerie auf den Stapel, Zurück nimmt sie wieder herunter.
 Der gemeinsame State bleibt über dem Navigator.
+`Deployment/MyJournal` nimmt `Navigation/MyJournal` als Vorlage. Die Einträge
+bleiben auf dem Gerät. `eas.json` beschreibt zwei Android-Builds: `preview`
+liefert ein APK zum Installieren, `production` ein AAB für den Play Store.
+Ablauf und der Unterschied zu Expo Go stehen in
+`Beispiele/Deployment/MyJournal/README.md`.
 `Backend` stellt die REST-API für MyJournal bereit. Sie folgt der
 Kontaktliste: `/api/v1`, Swagger, Paginierung und die übrigen HTTP-Methoden.
 Die Dokumente liegen in MongoDB Atlas, Datenbank `myjournal_demo`,
@@ -168,6 +175,8 @@ npm run start:persistenz          # Persistenz/MyJournal, Kapitel 7
 npm run start:persistenz-mongo    # Persistenz/MyJournal-Mongo, Einträge in MongoDB
 npm run start:navigation          # Navigation/MyJournal, Tagebuch und Fotos
 npm run start:navigation-stack    # Navigation/Stack, Tagebuch schiebt Fotos auf den Stapel
+npm run start:deployment          # Deployment/MyJournal, dieselbe App in Expo Go
+npm run build:myjournal-android   # Deployment/MyJournal, EAS-Build, Android-APK
 npm run start:backend             # MyJournal-API, MongoDB Atlas
 npm run start:rest-server         # Kontaktliste, nur im Speicher
 npm run start:rest-mongo          # Kontaktliste, MongoDB mobile_demo
@@ -189,7 +198,7 @@ npm run start:trailscout-loesung         # TrailScout, fertige App
 ```
 
 Die Tasks heissen **JavaScript starten**, **UI-Komponenten starten**,
-**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Persistenz Mongo starten**, **Navigation starten**, **Navigation Stack starten**, **Backend starten**, **Rest-Server starten**, **Rest-Mongo starten**, **Rest-App starten**, **Firebase starten**, **Gerät starten**, **Karte starten**, **Beschleunigung starten**, **Ereignis starten**, **TrailScout starten**, **TrailScout-Server starten**, **TrailScout-Lösung starten**, **TrailScout-Lösung-Server starten**,
+**Styling MyJournal starten**, **Layout starten**, **Fotos starten**, **Persistenz starten**, **Persistenz Mongo starten**, **Navigation starten**, **Navigation Stack starten**, **Deployment starten**, **Backend starten**, **Rest-Server starten**, **Rest-Mongo starten**, **Rest-App starten**, **Firebase starten**, **Gerät starten**, **Karte starten**, **Beschleunigung starten**, **Ereignis starten**, **TrailScout starten**, **TrailScout-Server starten**, **TrailScout-Lösung starten**, **TrailScout-Lösung-Server starten**,
 **JavaScript-Lösung starten**, **UI-Komponenten-Lösung starten**,
 **Styling-Lösung starten**, **Fotos-Lösung starten**, **Persistenz-Lösung starten** und **Navigation-Lösung starten**.
 

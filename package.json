@@ -13,6 +13,8 @@
     "start:persistenz-mongo": "npm start --prefix Beispiele/Persistenz/MyJournal-Mongo",
     "start:navigation": "npm start --prefix Beispiele/Navigation/MyJournal",
     "start:navigation-stack": "npm start --prefix Beispiele/Navigation/Stack",
+    "start:deployment": "npm start --prefix Beispiele/Deployment/MyJournal",
+    "build:myjournal-android": "npm run build:android --prefix Beispiele/Deployment/MyJournal",
     "start:backend": "npm start --prefix Beispiele/Backend",
     "start:rest": "npm start --prefix Beispiele/Rest/App",
     "start:rest-server": "npm start --prefix Beispiele/Rest",

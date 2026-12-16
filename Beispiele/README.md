@@ -19,6 +19,8 @@ Persistenz/
 Navigation/
   MyJournal/          zwei Tabs, Tagebuch und Fotos, gemeinsamer State
   Stack/              dieselben Screens als Stack, Galerie über Zurück
+Deployment/
+  MyJournal/          dieselbe App ohne Server, EAS-Build als Android-APK
 Backend/              MyJournal-API, Einträge in MongoDB Atlas
 Rest/                 Kontaktliste, Liste nur im Speicher des Servers
 Rest-Mongo/           dieselbe Kontaktliste, MongoDB mobile_demo, Collection contacts
@@ -51,6 +53,10 @@ Router. Beide Tabs lesen dieselben Einträge. Die Galerie leitet die Fotos
 aus den Einträgen ab.
 `Navigation/Stack` zeigt dieselben zwei Screens als Stack. «Fotos» im Kopf
 des Tagebuchs legt die Galerie auf den Stapel, Zurück nimmt sie wieder herunter.
+`Deployment/MyJournal` nimmt `Navigation/MyJournal` als Vorlage. Die Einträge
+bleiben auf dem Gerät. Das Profil `preview` baut ein Android-APK, das Profil
+`production` ein AAB für den Play Store. Der Ablauf steht in
+`Deployment/MyJournal/README.md`.
 `Backend` ist die MyJournal-API für die zentrale Speicherung. Sie folgt
 der Kontaktliste: `/api/v1`, Swagger, Paginierung und die übrigen
 HTTP-Methoden. Die Dokumente liegen in MongoDB Atlas, Datenbank
