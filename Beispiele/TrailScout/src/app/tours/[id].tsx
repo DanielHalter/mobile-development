@@ -1,99 +1,204 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { RouteMap } from '@/components/route-map';
 import { useTours } from '@/state/tours-context';
-import { API } from '@/utils/api';
+import { sendTour, uploadPhoto } from '@/utils/api';
+import { persistPhoto, photoSource, readPhotoBase64 } from '@/utils/photos';
+import { type Tour } from '@/utils/tour';
 
-function routeIndex(value: string | string[] | undefined): number {
-  const raw = typeof value === 'string' ? value : value?.[0];
-  const index = Number(raw);
-  return Number.isInteger(index) ? index : -1;
-}
+type Notice = { text: string; openSettings?: boolean };
 
 export default function TourDetailScreen() {
-  const { id: rawId } = useLocalSearchParams<{ id: string }>();
-  const index = routeIndex(rawId);
+  const { id } = useLocalSearchParams<{ id: string }>();
   const { tours, setTours } = useTours();
-  const tour = tours[index];
+  const tour = tours.find((item) => item.id === id);
 
-  useEffect(() => {
-    void ImagePicker.requestCameraPermissionsAsync();
-    void Location.requestForegroundPermissionsAsync();
-  }, []);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [tracking, setTracking] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const subscription = useRef<Location.LocationSubscription | null>(null);
+  const run = useRef(0);
+
+  function endTracking() {
+    run.current += 1; // Macht einen noch laufenden Start ungültig.
+    subscription.current?.remove();
+    subscription.current = null;
+  }
+
+  // Beim Verlassen der Ansicht die Ortung beenden.
+  useEffect(() => endTracking, []);
+
+  function updateTour(change: (current: Tour) => Tour) {
+    setTours((previous) => previous.map((item) => (item.id === id ? change(item) : item)));
+  }
 
   async function takePhoto() {
-    const result = await ImagePicker.launchCameraAsync();
-    if (result.canceled || !tour) {
-      return;
+    setNotice(null);
+    try {
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        setNotice({
+          text: 'Ohne Kamerazugriff gibt es kein Foto. Die Tour bleibt nutzbar.',
+          openSettings: !permission.canAskAgain,
+        });
+        return;
+      }
+      const result = await ImagePicker.launchCameraAsync({ quality: 0.5 });
+      if (result.canceled) {
+        return;
+      }
+      const photoFile = await persistPhoto(result.assets[0].uri, id);
+      updateTour((current) => ({ ...current, photoFile, photoUri: null, syncStatus: 'pending' }));
+    } catch (error) {
+      console.warn('Foto fehlgeschlagen.', error);
+      setNotice({ text: 'Das Foto konnte nicht gespeichert werden.' });
     }
-    const next = tours.map((item, itemIndex) =>
-      itemIndex === index ? { ...item, photoUri: result.assets[0].uri } : item,
-    );
-    setTours(next);
   }
 
   async function startRoute() {
-    await Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 10 }, (position) => {
-      const point = { latitude: position.coords.latitude, longitude: position.coords.longitude };
-      setTours(
-        tours.map((item, itemIndex) =>
-          itemIndex === index ? { ...item, points: [...item.points, point] } : item,
-        ),
+    endTracking();
+    const currentRun = run.current;
+    setNotice(null);
+    setTracking(true);
+    try {
+      const permission = await Location.requestForegroundPermissionsAsync();
+      if (run.current !== currentRun) {
+        return;
+      }
+      if (!permission.granted) {
+        setTracking(false);
+        setNotice({
+          text: 'Ohne Standortzugriff gibt es keine Route. Die Tour bleibt nutzbar.',
+          openSettings: !permission.canAskAgain,
+        });
+        return;
+      }
+      const started = await Location.watchPositionAsync(
+        { accuracy: Location.Accuracy.High, distanceInterval: 10 },
+        ({ coords }) => {
+          if (run.current !== currentRun) {
+            return;
+          }
+          const point = { latitude: coords.latitude, longitude: coords.longitude };
+          updateTour((current) => ({
+            ...current,
+            points: [...current.points, point],
+            syncStatus: 'pending',
+          }));
+        },
       );
-    });
+      if (run.current !== currentRun) {
+        started.remove(); // Inzwischen gestoppt oder Ansicht verlassen.
+        return;
+      }
+      subscription.current = started;
+    } catch (error) {
+      console.warn('Ortung fehlgeschlagen.', error);
+      if (run.current === currentRun) {
+        setTracking(false);
+        setNotice({ text: 'Der Standort ist nicht verfügbar.' });
+      }
+    }
   }
 
-  async function syncTour() {
-    if (!tour) {
-      return;
+  function stopRoute() {
+    endTracking();
+    setTracking(false);
+  }
+
+  async function syncTour(sent: Tour) {
+    setNotice(null);
+    setSyncing(true);
+    try {
+      let photoUri = sent.photoUri;
+      if (sent.photoFile && !photoUri) {
+        photoUri = await uploadPhoto(sent.id, await readPhotoBase64(sent.photoFile));
+      }
+      await sendTour(sent, photoUri);
+      updateTour((current) => ({
+        ...current,
+        photoUri: current.photoFile === sent.photoFile ? photoUri : current.photoUri,
+        // Wurde die Tour während des Uploads geändert, bleibt sie offen.
+        syncStatus: current === sent ? 'synced' : 'pending',
+      }));
+    } catch (error) {
+      console.warn('Synchronisieren fehlgeschlagen.', error);
+      setNotice({ text: 'Synchronisieren fehlgeschlagen. Die Tour bleibt lokal gespeichert.' });
+    } finally {
+      setSyncing(false);
     }
-    await fetch(API + '/tours', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: tour.title, photoUri: tour.photoUri }),
-    });
   }
 
   if (!tour) {
     return (
-      <View style={styles.screen}>
+      <View style={[styles.screen, styles.content]}>
         <Text style={styles.title}>Diese Tour gibt es nicht.</Text>
       </View>
     );
   }
 
+  const photo = photoSource(tour);
+  const startLabel = tour.points.length > 0 ? 'Route fortsetzen' : 'Route starten';
+
   return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>Wanderung</Text>
-      <Text style={styles.description}>{tour.description}</Text>
-      {tour.photoUri ? (
-        <Image source={{ uri: tour.photoUri }} style={styles.photo} />
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <Text style={styles.title}>{tour.title}</Text>
+      {tour.description ? <Text style={styles.description}>{tour.description}</Text> : null}
+      {photo ? (
+        <Image source={{ uri: photo }} style={styles.photo} />
       ) : (
         <Text style={styles.meta}>Noch kein Foto.</Text>
       )}
-      <Pressable onPress={() => void takePhoto()} style={styles.button}>
+      <Pressable accessibilityRole="button" onPress={() => void takePhoto()} style={styles.button}>
         <Text style={styles.buttonLabel}>Foto aufnehmen</Text>
       </Pressable>
       <Text style={styles.meta}>{tour.points.length} Punkte</Text>
-      <Pressable onPress={() => void startRoute()} style={styles.button}>
-        <Text style={styles.buttonLabel}>Route starten</Text>
+      <RouteMap points={tour.points} />
+      <Pressable
+        accessibilityRole="button"
+        onPress={tracking ? stopRoute : () => void startRoute()}
+        style={styles.button}>
+        <Text style={styles.buttonLabel}>{tracking ? 'Route stoppen' : startLabel}</Text>
       </Pressable>
-      <Pressable onPress={() => void syncTour()} style={styles.button}>
-        <Text style={styles.buttonLabel}>Synchronisieren</Text>
+      <Text style={styles.meta}>
+        {tour.syncStatus === 'synced' ? 'Synchronisiert' : 'Noch nicht synchronisiert'}
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        disabled={syncing}
+        onPress={() => void syncTour(tour)}
+        style={styles.button}>
+        <Text style={styles.buttonLabel}>{syncing ? 'Wird gesendet …' : 'Synchronisieren'}</Text>
       </Pressable>
-    </View>
+      {notice ? <Text style={styles.notice}>{notice.text}</Text> : null}
+      {notice?.openSettings ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => void Linking.openSettings()}
+          style={styles.button}>
+          <Text style={styles.buttonLabel}>Einstellungen öffnen</Text>
+        </Pressable>
+      ) : null}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    backgroundColor: '#f2f2f7',
+  },
+  content: {
     gap: 12,
     padding: 16,
-    backgroundColor: '#f2f2f7',
+  },
+  notice: {
+    fontSize: 15,
+    color: '#b00020',
   },
   title: {
     fontSize: 22,

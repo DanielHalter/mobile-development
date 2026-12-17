@@ -1,16 +1,29 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from 'react';
 
-import { INITIAL_TOURS, type Tour } from '@/utils/tour';
+import { loadStoredTours, saveStoredTours } from '@/utils/store';
+import { type Tour } from '@/utils/tour';
 
 type ToursContextValue = {
   tours: Tour[];
-  setTours: (tours: Tour[]) => void;
+  setTours: Dispatch<SetStateAction<Tour[]>>;
 };
 
 const ToursContext = createContext<ToursContextValue | null>(null);
 
 export function ToursProvider({ children }: { children: ReactNode }) {
-  const [tours, setTours] = useState<Tour[]>(INITIAL_TOURS);
+  const [tours, setTours] = useState<Tour[]>(loadStoredTours);
+
+  useEffect(() => {
+    saveStoredTours(tours);
+  }, [tours]);
 
   return <ToursContext.Provider value={{ tours, setTours }}>{children}</ToursContext.Provider>;
 }
