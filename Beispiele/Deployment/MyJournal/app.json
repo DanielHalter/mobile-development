@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "MyJournal",
+    "slug": "myjournal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "myjournal",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "ch.teko.myjournal",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ch.teko.myjournal",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "MyJournal benötigt die Kamera, um Fotos zu Tagebucheinträgen aufzunehmen."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "MyJournal speichert zum Eintrag das Wetter am aktuellen Standort."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9556d1ca-858f-4486-bc15-5c7573667991"
+      }
+    }
+  }
+}
